@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pixel New York</title>
+<!-- The New York picture on its own, drawn live from nyc_bg.js. Open in a browser; the buttons show when the mouse moves. -->
+<style>
+  html, body { height: 100%; margin: 0; overflow: hidden; background: #061016; }
+  canvas { position: fixed; }
+  nav { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 16px; opacity: 0; transition: opacity .2s; }
+  .on nav, nav:focus-within { opacity: 1; }
+  button { font: 16px system-ui, sans-serif; padding: 8px 16px; border: 0; color: #e9efe8; background: #0c1d23; cursor: pointer;
+    box-shadow: 0 -4px #44686a, 0 4px #44686a, -4px 0 #44686a, 4px 0 #44686a; }
+  button:hover, button:focus-visible { background: #33210a; outline: 0; }
+</style>
+<body>
+<canvas role="img" aria-label="Pixel art of New York: skyline, river, bridge and a brick house"></canvas>
+<nav><button></button><button></button><button></button></nav>
+<script src="nyc_bg.js"></script>
+<script>
+{ // a block of its own: nyc_bg.js has names like px too
+  const [light, home, size] = document.querySelectorAll('button');
+  const big = document.querySelector('canvas'), out = big.getContext('2d'), small = Object.assign(document.createElement('canvas'), { width: W, height: H }), ctx = small.getContext('2d');
+  const img = ctx.createImageData(W, H), bits = new Uint32Array(img.data.buffer), px = new Int32Array(W * H), views = [['fire escape', smoke], ['open skyline', open], ['brick house', city]].map(([name, v]) => [name, v(0), v(1)]);
+  let off = matchMedia('(prefers-color-scheme: dark)').matches, view = 0, fill = false, f = 0, timer;
+  function paint() {
+    views[view][1 + off](px, f);
+    px.forEach((v, i) => { bits[i] = 0xff000000 | (v & 255) << 16 | v & 0xff00 | v >> 16 & 255; });
+    ctx.putImageData(img, 0, 0); out.imageSmoothingEnabled = false; out.drawImage(small, 0, 0, big.width, big.height);
+  }
+  function layout() {
+    const s = Math[fill ? 'max' : 'min'](innerWidth / W, innerHeight / H), k = Math.ceil(s * devicePixelRatio);   // whole blocks inside, scaled down to fit
+    big.width = W * k; big.height = H * k;
+    Object.assign(big.style, { width: W * s + 'px', height: H * s + 'px', left: (innerWidth - W * s) * (fill ? .15 : .5) + 'px', top: (innerHeight - H * s) * (fill ? .53 : .5) + 'px' });
+    light.textContent = off ? 'Day' : 'Lights off'; home.textContent = 'Left side: ' + views[view][0]; size.textContent = fill ? 'Whole picture' : 'Fill the window'; paint();
+  }
+  light.onclick = () => { off = !off; layout(); };
+  home.onclick = () => { view = (view + 1) % views.length; layout(); };
+  size.onclick = () => { fill = !fill; layout(); };
+  onmousemove = () => { document.body.className = 'on'; clearTimeout(timer); timer = setTimeout(() => document.body.className = '', 1800); };
+  onresize = layout; layout();
+  setInterval(() => { f = (f + 1) % N; paint(); }, 1000 / FPS);
+}
+</script>
