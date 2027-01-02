@@ -86,7 +86,7 @@ ${SEND}{border:3px solid var(--ny-line);background:var(--ny-me)!important;color:
 `.replaceAll('--ny-', '--sky-');
 const ABOUT = 'Animated dot print of a giant cloud over farmland: day in light mode, fireflies in dark mode. ';
 const THEMES = [
-  ['clouds-cowboy', 'Clouds · sleeping cowboy', 'cowboy', ABOUT + 'A cowboy naps under the tree.'],
+  ['clouds-cowboy', 'Clouds · sleeping cowboy', 'cowboy', 'Animated cloud over farmland, day and night, with a cowboy asleep under a tree. More options on GitHub, like one without the cowboy: github.com/JustMeArt/t3-themes'],
   ['clouds-open', 'Clouds · open field', 'nobody', ABOUT + 'Just the tree, with a lantern at night.'],
 ];
 (async () => {
