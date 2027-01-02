@@ -60,10 +60,12 @@ const night = roles({ side: '#0a1824', paper: '#0f2230', raised: '#122838', hove
 const card = (paper = 'var(--ny-paper)', dots = '') => `border:3px solid transparent!important;border-width:3px 12px 12px 3px!important;backdrop-filter:none!important;background:${dots}linear-gradient(${paper} 0 0) padding-box,linear-gradient(var(--ny-line) 0 0) 3px 0/calc(100% - 15px) calc(100% - 9px) no-repeat border-box,linear-gradient(var(--ny-line) 0 0) 0 3px/calc(100% - 9px) calc(100% - 15px) no-repeat border-box,conic-gradient(var(--ny-dots) 25%,#0000 0 50%,var(--ny-dots) 0 75%,#0000 0) 0 0/6px 6px border-box!important;clip-path:polygon(0 0,calc(100% - 9px) 0,calc(100% - 9px) 9px,100% 9px,100% 100%,9px 100%,9px calc(100% - 9px),0 calc(100% - 9px))`;
 const grain = 'radial-gradient(var(--ny-grain) 1px,#0000 1.3px) 0 0/6px 6px padding-box,';
 const edge = 'box-shadow:0 -3px var(--ny-line),0 3px var(--ny-line),-3px 0 var(--ny-line),3px 0 var(--ny-line)!important';   // the plain edge, for popups and small things
+// --n is the smallest width that fills the chat; whole dots only when that costs under 6 %, or small windows lose the farm. left: cut both sides, but never the cowboy.
 const css = `
 :root{--ny-paper:#fffaee;--ny-line:#1d2b30;--ny-me:#ff8273;--ny-meink:#2b0f0c;--ny-sky:#3b8095;--ny-dots:rgba(29,43,48,.6);--ny-grain:rgba(120,90,40,.11)}
 .dark{--ny-paper:#0f2230;--ny-line:#4f7180;--ny-me:#8f3f3a;--ny-meink:#ffeade;--ny-sky:#122338;--ny-dots:rgba(2,7,12,.8);--ny-grain:rgba(160,200,210,.05)}
 ${base(W, H / 2, '.8', 85)}
+${AREA}::before{--n:max(100%,(100vh - var(--chat-header-height,0px))*${W / H * 2});--w:max(var(--n),round(down,var(--n)*1.06,${W}px));left:round(min((100% - var(--w))*.6,100% - var(--w)*.92),1px)}
 ${AREA}{--ny-in:0px}
 ${TEXT}{margin-block:2px 8px;padding:14px 20px 16px;${card(undefined, grain)}}
 ${ME}{margin:2px 0 8px;padding:9px 18px 11px!important;${card('var(--ny-me)')}}
