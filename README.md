@@ -2,6 +2,15 @@
 
 Animated pixel-art backgrounds for [T3 Code](https://t3.codes).
 
+## Clouds
+
+A giant cloud over farmland, printed in woven dots. Day in light mode, fireflies and a crescent moon in dark mode. The cloud billows, wind runs through the grass and the animals graze in a 48-second loop, and the chat sits on paper cards.
+
+| | Light mode | Dark mode |
+| --- | --- | --- |
+| **Sleeping cowboy**<br>`clouds-cowboy` | ![A giant cloud over farmland by day, a cowboy asleep under a tree](images/clouds-cowboy-day.png) | ![The same view at night with a campfire and fireflies](images/clouds-cowboy-night.png) |
+| **Open field**<br>`clouds-open` | ![The same view by day with nobody under the tree](images/clouds-open-day.png) | ![The same view at night with a lantern under the tree](images/clouds-open-night.png) |
+
 ## New York
 
 Day in light mode, lights off in dark mode. Ferries, the metro, a few cars and birds move through a 48-second loop, and the chat sits in solid game boxes.
@@ -34,7 +43,8 @@ Copy both files of a theme, `<id>.json` and `<id>.png`, from `theme/` to `~/.t3/
 
 ## Build
 
-- New York: `node nyc_theme.js` (needs ffmpeg). The drawing is in `nyc_bg.js`.
+- Clouds: `node clouds_theme.js` (needs Chromium). The drawing is in `clouds_bg.js`.
+- New York: `node nyc_theme.js` (needs ffmpeg). The drawing is in `nyc_bg.js`; the chat styling shared with the clouds is in `chat_boxes.js`.
 - Black hole: `mkdir -p renders/x && python3 blackhole_bg.py renders/x` renders the picture.
 
 ## Licence
